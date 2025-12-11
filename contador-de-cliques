@@ -1,0 +1,86 @@
+import React, { useState } from 'react';
+
+const Contador = () => {
+  const [count, setCount] = useState(0);
+
+  const COR_PRINCIPAL = '#FF69B4'; 
+  const COR_DESTAQUE = '#C2185B'; 
+  const COR_FUNDO = '#FCE4EC';
+
+  const incrementarContador = () => {
+    setCount(count + 1);
+  };
+
+  const resetarContador = () => {
+    setCount(0); 
+  };
+
+  return (
+    <div style={{ 
+      textAlign: 'center', 
+      padding: '40px', 
+      border: `3px solid ${COR_PRINCIPAL}`, // Borda com a cor principal
+      borderRadius: '20px',
+      backgroundColor: COR_FUNDO, // Fundo em rosa claro
+      boxShadow: `0 8px 15px rgba(255, 105, 180, 0.4)`, // Sombra suave rosa
+      maxWidth: '400px',
+      margin: 'auto'
+    }}>
+      <h1 style={{ color: COR_DESTAQUE, borderBottom: `2px dashed ${COR_PRINCIPAL}`, paddingBottom: '10px' }}>
+        Meu Contador  
+      </h1>
+      
+      <p style={}>
+        O número atual de cliques é:
+      </p>
+      
+      <h2 style={{ 
+        fontSize: '5em', 
+        color: COR_PRINCIPAL, 
+        margin: '10px 0',
+        fontWeight: 'bold'
+      }}>
+        {count}
+      </h2>
+      
+      <div style={{ marginTop: '30px' }}>
+        {/* Botão de Incremento (Rosa Principal) */}
+        <button 
+          onClick={incrementarContador}
+          style={{
+            padding: '12px 25px',
+            fontSize: '1.2em',
+            cursor: 'pointer',
+            backgroundColor: COR_PRINCIPAL,
+            color: 'white',
+            border: 'none',
+            borderRadius: '8px',
+            marginRight: '15px',
+            transition: 'background-color 0.3s ease',
+          }}
+        
+        </button>
+
+        <button 
+          onClick={resetarContador}
+          disabled={count === 0}
+          style={{
+            padding: '12px 25px',
+            fontSize: '1.2em',
+            cursor: 'pointer',
+            backgroundColor: COR_DESTAQUE,
+            color: 'white',
+            border: 'none',
+            borderRadius: '8px',
+            opacity: count === 0 ? 0.5 : 1,
+            transition: 'opacity 0.3s ease',
+          }}
+        >
+          
+        </button>
+      </div>
+    </div>
+  );
+};
+
+export default Contador;
